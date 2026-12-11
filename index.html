@@ -1,12 +1,78 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
-    </head>
-    <body>
-        <div id="app"></div>
-        <script type="module" src="/src/main.js"></script>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watchlist</title>
+  </head>
+  <body>
+    <div id="widget">
+      <header class="hdr">
+        <h1 class="title">Watchlist</h1>
+        <span id="count" class="count"></span>
+        <input id="filter" class="input filter" type="search" placeholder="Filter" aria-label="Filter watchlist" autocomplete="off" />
+        <div class="hdr-actions">
+          <button id="btn-cols" class="btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="cols-menu">Columns</button>
+          <button id="btn-refresh" class="btn btn-icon" type="button" aria-label="Refresh quotes" title="Refresh">&#8635;</button>
+        </div>
+      </header>
+
+      <main class="body">
+        <section id="state-loading" class="state-panel" role="status" aria-label="Loading watchlist">
+          <div class="skel-row"><span class="skel w1"></span><span class="skel w2"></span><span class="skel w2"></span></div>
+          <div class="skel-row"><span class="skel w1"></span><span class="skel w2"></span><span class="skel w2"></span></div>
+          <div class="skel-row"><span class="skel w1"></span><span class="skel w2"></span><span class="skel w2"></span></div>
+          <div class="skel-row"><span class="skel w1"></span><span class="skel w2"></span><span class="skel w2"></span></div>
+        </section>
+
+        <section id="state-empty" class="state-panel state-msg">
+          <p class="msg-title">Your watchlist is empty</p>
+          <p class="msg-text">Add a ticker to start tracking prices.</p>
+          <button id="empty-action" class="btn btn-primary" type="button">Add a symbol</button>
+        </section>
+
+        <section id="state-error" class="state-panel state-msg" role="alert">
+          <p id="error-title" class="msg-title">Couldn't load quotes</p>
+          <p id="error-text" class="msg-text"></p>
+          <button id="error-retry" class="btn btn-primary" type="button">Try again</button>
+        </section>
+
+        <section id="state-connect" class="state-panel state-msg" role="alert">
+          <p class="msg-title">Connect your market data</p>
+          <p id="connect-text" class="msg-text"></p>
+          <button id="connect-retry" class="btn btn-primary" type="button">Check again</button>
+        </section>
+
+        <section id="state-data" class="state-panel">
+          <div class="table-wrap">
+            <table class="grid" id="grid" aria-label="Watchlist quotes">
+              <thead id="grid-head"></thead>
+              <tbody id="grid-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div id="cols-menu" class="menu" role="group" aria-label="Visible columns">
+          <p class="menu-title">Columns</p>
+          <div id="cols-list" class="menu-list"></div>
+          <button id="cols-reset" class="btn" type="button">Reset</button>
+        </div>
+      </main>
+
+      <div id="incoming" class="incoming" role="status">
+        <span id="incoming-text" class="incoming-text"></span>
+        <button id="incoming-add" class="btn btn-primary" type="button">Add</button>
+        <button id="incoming-dismiss" class="btn btn-icon" type="button" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <footer class="ftr">
+        <form id="add-form" class="add-form" autocomplete="off">
+          <input id="add-input" class="input" type="text" maxlength="12" placeholder="Add symbol, e.g. AAPL" aria-label="Add symbol" spellcheck="false" />
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
